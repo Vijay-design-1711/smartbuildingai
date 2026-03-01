@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Built Suggest</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0f172a;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0f172a;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: white;
+            margin-left: 25px;
+            text-decoration: none;
+        }
+
+        /* Main Card */
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: white;
+            width: 700px;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .upload-box {
+            border: 2px dashed #ccc;
+            border-radius: 12px;
+            padding: 40px;
+            margin: 30px 0;
+            background: #f9fafb;
+        }
+
+        .upload-box img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            background-color: #22c55e;
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #16a34a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🏠 AI Built Suggest</h2>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">History</a>
+        <a href="#">Contact Us</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Upload Land Image</h2>
+        <p>Please upload a clear photo of your land plot to get building suggestions.</p>
+
+        <form method="post" action="/analyze" enctype="multipart/form-data">
+            <div class="upload-box">
+                <input type="file" name="image" required>
+            </div>
+            <button type="submit">Analyze</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

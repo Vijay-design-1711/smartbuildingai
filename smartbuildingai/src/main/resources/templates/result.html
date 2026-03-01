@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AI Building Suggestion</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #0f172a;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            margin-top: 60px;
+        }
+
+        .card {
+            background: white;
+            width: 700px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        a {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: #22c55e;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>AI Building Suggestion</h2>
+
+        <p><b>BHK:</b> <span th:text="${r.bhk}"></span></p>
+        <p><b>Total Area:</b> <span th:text="${r.area}"></span> sqft</p>
+        <p><b>Floors:</b> <span th:text="${r.floors}"></span></p>
+        <p><b>Estimated Cost:</b> ₹ <span th:text="${r.cost}"></span></p>
+        <p><b>Plot Suggestion:</b> <span th:text="${r.plotSuggestion}"></span></p>
+
+        <a href="/">Analyze Another</a>
+    </div>
+</div>
+
+</body>
+</html>
