@@ -14,4 +14,4 @@ A Spring Boot based Smart Building AI system integrated with Python AI service.
 - Smart building automation
 
 ## Author
-Vijay
+P.Vijaya Narayanan
