@@ -16,23 +16,34 @@ import com.smartbuilding.smartbuildingai.service.PythonAIService;
 @Controller
 public class HomeController {
 
-    @Autowired
-    PythonAIService AiService;
+    @Autowired  
+    PythonAIService AiService;  
 
-    @GetMapping("/")
-    public String home() {
-        return "index";
-    }
+    @GetMapping("/")  
+    public String home() {  
+        return "index";  
+    }  
 
-    @PostMapping("/analyze")
-    public String analyze(@RequestParam("image") MultipartFile file, Model model) throws Exception {
+    @PostMapping("/analyze")  
+    public String analyze(@RequestParam("image") MultipartFile file, Model model) throws Exception {  
 
-        String path = "uploaded.jpg";
-        file.transferTo(new File(path));
+        if (file.isEmpty()) {
+            return "index";
+        }
 
-        AiResult result = AiService.analyzeImage(path);
+        // Save file to a specific absolute path
+        String uploadDir = "C:/Users/acer/Downloads/smartbuildingai/temp/";
+        File directory = new File(uploadDir);
+        if (!directory.exists()) directory.mkdirs();
 
-        model.addAttribute("r", result);
-        return "result";
+        String filePath = uploadDir + "uploaded.jpg";  
+        File dest = new File(filePath);
+        file.transferTo(dest);  
+
+        // Pass the absolute path to Python
+        AiResult result = AiService.analyzeImage(dest.getAbsolutePath());  
+
+        model.addAttribute("r", result);  
+        return "result";  
     }
 }
